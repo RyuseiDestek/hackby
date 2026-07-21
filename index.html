@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RYUSEI STORE - SİBER GÜVENLİK PLATFORMU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ARKA PLAN MATRIX KANVASI -->
+    <canvas id="matrix"></canvas>
+
+    <!-- ÜST BİLGİ / DUYURU ÇUBUĞU -->
+    <div class="ticker-container">
+        <div class="ticker-text">WELCOME TO RYUSEI STORE CYBERSECURITY PLATFORM. | ALL TRANSACTIONS AND CONNECTIONS ARE SECURELY LOGGED.</div>
+    </div>
+
+    <!-- ÜST MENÜ BAR -->
+    <header class="top-bar">
+        <div class="theme-box">
+            <select id="theme-selector" onchange="changeTheme(this)">
+                <option value="green">Matrix Yeşil</option>
+                <option value="red">Root Kırmızı</option>
+                <option value="purple">Cyberpunk Mor</option>
+                <option value="blue">Deep Blue (Mavi)</option>
+            </select>
+        </div>
+        <div id="user-status-display" class="status-text">Giriş Yapılmadı</div>
+        <button id="auth-toggle-btn" class="auth-btn" onclick="openAuthModal()">GİRİŞ / KAYIT</button>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="main-container">
+        <!-- HİZMETLER -->
+        <section class="panel">
+            <h2>SİBER HİZMET MAĞAZASI (WHATSAPP ENTEGRE)</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>WA Fake Numara</h3>
+                    <p>Küresel ve yerel doğrulamalar için gizli hatlar.</p>
+                    <button onclick="buyProduct('WA Fake Numara')">SATIN AL</button>
+                </div>
+                <div class="service-card">
+                    <h3>TG Fake Numara</h3>
+                    <p>Anonim Telegram hesap yönetimi için özel numaralar.</p>
+                    <button onclick="buyProduct('TG Fake Numara')">SATIN AL</button>
+                </div>
+                <div class="service-card">
+                    <h3>Telegram Bot Yapımı</h3>
+                    <p>Özel otomasyon, moderasyon ve API entegre botlar.</p>
+                    <button onclick="buyProduct('Telegram Bot Yapımı')">SATIN AL</button>
+                </div>
+                <div class="service-card">
+                    <h3>TG Bot Altyapısı</h3>
+                    <p>Kesintisiz uptime sağlayan güvenli sunucu altyapıları.</p>
+                    <button onclick="buyProduct('TG Bot Altyapısı')">SATIN AL</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFİL KONTROL MERKEZİ -->
+        <section class="panel">
+            <h2>PROFIL KONTROL MERKEZİ</h2>
+            <div id="profile-logged-out">
+                <p>Profilinizi düzenlemek için giriş yapın.</p>
+            </div>
+            <div id="profile-logged-in" class="hidden">
+                <input type="text" id="profile-nick" placeholder="Kullanıcı Adı" oninput="updateProfileData()">
+                <textarea id="profile-bio" placeholder="Biyografi / Statü" oninput="updateProfileData()"></textarea>
+                <button id="root-panel-btn" class="hidden" onclick="openRootPanel()" style="margin-top:10px; background:#FF0033; color:#fff;">ROOT PANELİ</button>
+            </div>
+        </section>
+
+        <!-- KULLANICI ARAMA -->
+        <section class="panel">
+            <h2>SİBER ÜYE ARAMA</h2>
+            <p>Platformdaki kayıtlı kullanıcıları adıyla (nick) arayın:</p>
+            <input type="text" placeholder="Kullanıcı adı yazın (örn: RootAdmin)..." oninput="searchUsers(this.value)">
+            <div id="user-search-results" style="display:none; margin-top:10px;"></div>
+        </section>
+
+        <!-- İNTERAKTİF TERMİNAL -->
+        <section class="panel">
+            <h2>İNTERAKTİF SİBER TERMİNAL (CLI)</h2>
+            <p>Komutlar: help, ip, status, whoami, clear, date</p>
+            <div id="terminal-output" style="height:100px; overflow-y:auto; font-family:monospace; margin-bottom:10px;">
+                <div>Ryusei Secure Terminal v4.0.1 - Yazılım Yüklendi.</div><div>Yardım için 'help' yazın.</div>
+            </div>
+            <input type="text" id="terminal-input" placeholder="Komut yazın..." onkeydown="handleTerminalCommand(event)">
+        </section>
+    </main>
+
+    <!-- KÜRESEL SOHBET WIDGET -->
+    <div id="chat-widget" class="chat-widget">
+        <div class="chat-header">
+            <span>KÜRESEL SOHBET</span>
+            <div>
+                <button onclick="toggleChatFullscreen()">Tam Ekran</button>
+                <button onclick="toggleChatMinimize()">_</button>
+            </div>
+        </div>
+        <div id="chat-body-wrap">
+            <div id="chat-messages" style="height:150px; overflow-y:auto; padding:5px; font-size:12px;"></div>
+            <div style="display:flex; padding:5px;">
+                <input type="text" id="chat-input" placeholder="Mesaj yaz..." onkeydown="handleChatKey(event)" style="flex:1; background:#000; color:inherit; border:1px solid currentColor;">
+                <button onclick="sendChatMessage()">GÖNDER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GİRİŞ / KAYIT MODALI (SABİT YAPIDA) -->
+    <div id="auth-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:99999;">
+        <div style="background:#020c05; border:2px solid currentColor; padding:25px; width:320px; box-shadow:0 0 20px currentColor;">
+            <h3 id="auth-title" style="margin-bottom:15px; font-family:monospace;">SİSTEME GİRİŞ</h3>
+            <input type="email" id="auth-email" placeholder="E-Posta" style="width:100%; padding:8px; margin-bottom:10px; background:#000; color:inherit; border:1px solid currentColor; outline:none;">
+            <input type="password" id="auth-password" placeholder="Şifre" style="width:100%; padding:8px; margin-bottom:15px; background:#000; color:inherit; border:1px solid currentColor; outline:none;">
+            <button onclick="handleAuthSubmit()" id="auth-submit-btn" style="width:100%; padding:8px; background:currentColor; color:#000; font-weight:bold; cursor:pointer; border:none; margin-bottom:10px;">GİRİŞ YAP</button>
+            <div onclick="toggleAuthMode()" id="auth-switch-text" style="font-size:11px; cursor:pointer; text-align:center; margin-bottom:10px; opacity:0.8;">Hesabın yok mu? Kayıt Ol</div>
+            <button onclick="closeAuthModal()" style="width:100%; padding:5px; background:transparent; color:#FF0033; border:1px solid #FF0033; cursor:pointer;">KAPAT</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT BAĞLANTISI -->
+    <script src="script.js"></script>
+</body>
+</html>
